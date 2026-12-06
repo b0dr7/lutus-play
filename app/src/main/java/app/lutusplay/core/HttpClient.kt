@@ -3,6 +3,7 @@ package app.lutusplay.core
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import okhttp3.Cache
+import okhttp3.MediaType.Companion.toMediaType
 import okhttp3.OkHttpClient
 import okhttp3.Request
 import okhttp3.RequestBody.Companion.toRequestBody
@@ -77,7 +78,6 @@ class HttpClient(cacheDir: File) {
     }
 }
 
-private fun String.toMediaType() = okhttp3.MediaType.Companion.parse(this)
 
 class HttpException(
     val code: Int,

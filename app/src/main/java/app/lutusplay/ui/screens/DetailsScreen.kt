@@ -79,7 +79,7 @@ class DetailsViewModel(
         val sourceName: String? = null,
         val streams: List<StreamBundle> = emptyList(),
         val subtitles: List<Subtitle> = emptyList(),
-        val activeVideoId: String = id,
+        val activeVideoId: String = "",
         val selectedSeason: Int? = null,
         val selectedEpisode: Episode? = null,
         val loadingStreams: Boolean = false,
@@ -88,7 +88,7 @@ class DetailsViewModel(
         val error: String? = null,
     )
 
-    private val _state = MutableStateFlow(State())
+    private val _state = MutableStateFlow(State(activeVideoId = id))
     val state: StateFlow<State> = _state.asStateFlow()
 
     private var extensionProvider: CloudstreamProvider? = null

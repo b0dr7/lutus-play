@@ -12,12 +12,12 @@ import app.lutusplay.AppGraph
 fun <T : ViewModel> graphViewModel(
     graph: AppGraph,
     key: String,
-    create: (AppGraph) -> T,
+    build: (AppGraph) -> T,
 ): T {
     val factory = remember(graph, key) {
         object : ViewModelProvider.Factory {
             @Suppress("UNCHECKED_CAST")
-            override fun <VM : ViewModel> create(modelClass: Class<VM>): VM = create(graph) as VM
+            override fun <VM : ViewModel> create(modelClass: Class<VM>): VM = build(graph) as VM
         }
     }
     return viewModel(key = key, factory = factory)

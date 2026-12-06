@@ -41,7 +41,7 @@ import kotlinx.coroutines.launch
 class SimklViewModel(private val graph: AppGraph) : ViewModel() {
 
     data class State(
-        val configured: Boolean = graph.simkl.isConfigured,
+        val configured: Boolean = false,
         val connected: Boolean = false,
         val tracking: Boolean = true,
         val pin: String? = null,
@@ -50,7 +50,7 @@ class SimklViewModel(private val graph: AppGraph) : ViewModel() {
         val message: String? = null,
     )
 
-    private val _state = MutableStateFlow(State())
+    private val _state = MutableStateFlow(State(configured = graph.simkl.isConfigured))
     val state: StateFlow<State> = _state.asStateFlow()
 
     init {

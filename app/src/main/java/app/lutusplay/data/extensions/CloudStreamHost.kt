@@ -179,7 +179,7 @@ class CloudstreamProvider(
     }.getOrDefault(emptyList())
 
     suspend fun home(): List<MetaPreview> = runCatching {
-        api.getMainPage().items.flatMap { home -> home.list.map { it.toPreview() } }
+        api.getMainPage()?.items.orEmpty().flatMap { home -> home.list.map { it.toPreview() } }
     }.getOrDefault(emptyList())
 
     suspend fun load(url: String): MetaItem? = runCatching {

@@ -50,13 +50,13 @@ class AddonsViewModel(private val graph: AppGraph) : ViewModel() {
 
     data class State(
         val addons: List<InstalledAddon> = emptyList(),
-        val url: String = graph.pendingAddonUrl.orEmpty(),
+        val url: String = "",
         val busy: Boolean = false,
         val message: String? = null,
         val error: Boolean = false,
     )
 
-    private val _state = MutableStateFlow(State())
+    private val _state = MutableStateFlow(State(url = graph.pendingAddonUrl.orEmpty()))
     val state: StateFlow<State> = _state.asStateFlow()
 
     init {
