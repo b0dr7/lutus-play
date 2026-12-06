@@ -1,16 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
 
-    <style name="Theme.Lutus Play" parent="android:Theme.Material.NoActionBar">
+    <style name="Theme.LutusPlay" parent="android:Theme.Material.NoActionBar">
         <item name="android:windowBackground">@color/brand_bg</item>
         <item name="android:statusBarColor">@android:color/transparent</item>
         <item name="android:navigationBarColor">@android:color/transparent</item>
         <item name="android:windowLightStatusBar">false</item>
     </style>
 
-    <style name="Theme.Lutus Play.Splash" parent="Theme.SplashScreen">
+    <style name="Theme.LutusPlay.Splash" parent="Theme.SplashScreen">
         <item name="windowSplashScreenBackground">@color/brand_bg</item>
         <item name="windowSplashScreenAnimatedIcon">@drawable/ic_launcher_foreground</item>
-        <item name="postSplashScreenTheme">@style/Theme.Lutus Play</item>
+        <item name="postSplashScreenTheme">@style/Theme.LutusPlay</item>
     </style>
 </resources>
