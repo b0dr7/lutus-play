@@ -9,10 +9,10 @@ import app.lutusplay.AppGraph
 
 /** Minimal ViewModel factory: the graph is passed in explicitly, no DI framework. */
 @Composable
-fun <T : ViewModel> graphViewModel(
+inline fun <reified T : ViewModel> graphViewModel(
     graph: AppGraph,
     key: String,
-    build: (AppGraph) -> T,
+    crossinline build: (AppGraph) -> T,
 ): T {
     val factory = remember(graph, key) {
         object : ViewModelProvider.Factory {
